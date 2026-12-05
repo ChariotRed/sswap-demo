@@ -22,13 +22,15 @@
 <body>
 <div class="preview-banner" role="note" style="background:#f3bf4f;color:#1f1029;font-family:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:.88rem;font-weight:600;line-height:1.4;text-align:center;padding:8px 16px;"><strong style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-right:.35em">Preview</strong> of the new Sisters Sharing With A Purpose website. This is not the live site, and forms don&rsquo;t send anything.</div>
 <a class="skip-link" href="#main">Skip to main content</a>
-<div class="announce" id="announce" data-announce-id="2026-11-fourth-thursdays" role="region" aria-label="Announcement">
+
+<div class="announce" id="announce" data-announce-id="a-26a96a8432" role="region" aria-label="Announcement">
   <div class="container announce-inner">
-    <p><strong>Monthly sharing sessions:</strong> fourth Thursdays, 6&ndash;8 pm, with food and free childcare. <a class="text-link" href="events.html">See details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    <p><strong>Monthly gatherings:</strong> next meeting February 2027, 6–8 pm, with food and free childcare. <a class="text-link" href="events.html">See details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
     <button class="announce-close" type="button" aria-label="Dismiss announcement"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
   </div>
 </div>
 <script>try{var a=document.getElementById("announce");if(localStorage.getItem("announce-dismissed")===a.getAttribute("data-announce-id"))a.hidden=true}catch(e){}</script>
+
 <header class="site-header">
   <div class="container header-inner">
     <a class="brand" href="index.html" aria-label="Sisters Sharing With A Purpose home">
@@ -41,19 +43,39 @@
     </button>
     <nav class="primary-nav" id="primary-nav" aria-label="Main">
       <ul class="nav-list">
-        <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li><li><a class="nav-link" href="about.html">About</a></li><li class="has-sub"><button class="nav-link sub-toggle" type="button" aria-expanded="false" aria-controls="sub-involved">Get Involved <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chev"><path d="m6 9 6 6 6-6"/></svg></button><ul class="submenu" id="sub-involved"><li><a href="volunteer.html">Volunteer</a></li><li><a href="events.html">Events</a></li><li><a href="gallery.html">Gallery</a></li></ul></li><li><a class="nav-link" href="news.html">News</a></li><li><a class="nav-link" href="resources.html">Resources</a></li><li><a class="nav-link" href="contact.html">Contact</a></li>
+        <li><a class="nav-link" href="index.html" aria-current="page">Home</a></li><li><a class="nav-link" href="about.html">About</a></li><li class="has-sub"><button class="nav-link sub-toggle" type="button" aria-expanded="false" aria-controls="sub-involved">Get Involved <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="chev"><path d="m6 9 6 6 6-6"/></svg></button><ul class="submenu" id="sub-involved"><li><a href="volunteer.html">Volunteer</a></li><li><a href="events.html">Events</a></li><li><a href="gallery.html">Gallery</a></li></ul></li><li><a class="nav-link" href="resources.html">Resources</a></li><li><a class="nav-link" href="contact.html">Contact</a></li>
       </ul>
       <div class="nav-cta"><a class="btn btn-accent" href="donate.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.6 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.1 4.3 6.3C19.5 15.4 12 20 12 20z"/></svg> Donate</a></div>
     </nav>
   </div>
 </header>
 <main id="main">
-<section class="hero hero--butterfly hero-carousel" aria-roledescription="carousel" aria-label="Welcome to Sisters Sharing With A Purpose">
-  <div class="hero-art" aria-hidden="true">
-    <picture>
-      <source srcset="images/heroes/butterfly-purple-still.gif" media="(prefers-reduced-motion: reduce)">
-      <img src="images/heroes/butterfly-purple.gif" alt="" width="800" height="600" fetchpriority="high" decoding="async">
-    </picture>
+<section class="hero hero--media hero-carousel" aria-roledescription="carousel" aria-label="Welcome to Sisters Sharing With A Purpose">
+  <!-- Hero video reel (js/main.js "Hero video reel"; README "Home hero"). The clips and the still image come from
+       content/home.json ("Banner videos" in the editor). The still shows until the first clip plays, and instead of the
+       videos without JavaScript, with "reduce motion" on, or in data-saver mode. -->
+  <div class="hero-media hero-reel" aria-hidden="true">
+    <img src="images/home/hero-1.jpg" alt="" width="1280" height="720" fetchpriority="high" decoding="async">
+    <video muted playsinline preload="none" poster="images/home/hero-1.jpg">
+      <source src="images/home/hero-1-sm.mp4" type="video/mp4" media="(max-width: 719px)">
+      <source src="images/home/hero-1.mp4" type="video/mp4">
+    </video>
+    <video muted playsinline preload="none" poster="images/home/hero-2.jpg">
+      <source src="images/home/hero-2-sm.mp4" type="video/mp4" media="(max-width: 719px)">
+      <source src="images/home/hero-2.mp4" type="video/mp4">
+    </video>
+    <video muted playsinline preload="none" poster="images/home/hero-3.jpg">
+      <source src="images/home/hero-3-sm.mp4" type="video/mp4" media="(max-width: 719px)">
+      <source src="images/home/hero-3.mp4" type="video/mp4">
+    </video>
+    <video muted playsinline preload="none" poster="images/home/hero-4.jpg">
+      <source src="images/home/hero-4-sm.mp4" type="video/mp4" media="(max-width: 719px)">
+      <source src="images/home/hero-4.mp4" type="video/mp4">
+    </video>
+    <video muted playsinline preload="none" poster="images/home/hero-5.jpg">
+      <source src="images/home/hero-5-sm.mp4" type="video/mp4" media="(max-width: 719px)">
+      <source src="images/home/hero-5.mp4" type="video/mp4">
+    </video>
   </div>
   <div class="container">
     <!-- Carousel: two slides that swap on a timer (js/main.js, "Hero carousel"). Without JavaScript both slides simply stack. -->
@@ -63,7 +85,7 @@
         <h1 class="rise" style="--i:1">Sisters Sharing <em>With A Purpose</em></h1>
         <p class="lead rise" style="--i:2">Connecting single mothers with community resources, real friendships, and a circle of sisters who show up for each other.</p>
         <div class="btn-row stack-mobile rise" style="--i:3">
-        <a class="btn btn-accent" href="events.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Join a sharing session</a>
+        <a class="btn btn-accent" href="contact.html#sign-up"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Sign up for more information</a>
         <a class="btn btn-ghost-light" href="about.html">Our story</a>
         </div>
       </div>
@@ -83,36 +105,6 @@
   </div>
 </section>
 
-<!-- Fundraiser spotlight: Givebutter campaign. Remove this section (here and on donate.html) when the campaign ends. -->
-<section class="section spotlight-section" aria-labelledby="home-spotlight-title">
-  <div class="container">
-    <article class="spotlight">
-      <div class="media"><img src="images/give.jpg" alt="Five women talking and working together around a table" width="884" height="567" loading="lazy" decoding="async"></div>
-      <div class="spotlight-body">
-        <span class="spotlight-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.6 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.1 4.3 6.3C19.5 15.4 12 20 12 20z"/></svg> Fundraiser spotlight</span>
-        <h2 id="home-spotlight-title">Sisters S.W.A.P. Giving, Sharing, and Caring</h2>
-        <div class="spotlight-story" data-readmore="11em">
-          <p><strong>Giving, Sharing, and Caring have always been the heartbeat of our organization.</strong><br>For more than seven years, we&rsquo;ve walked alongside single moms in our community&mdash;offering connection, resources, encouragement, and unwavering love. Because of supporters like you, countless women have found hope, confidence, and a network that truly sees them.</p>
-          <p>As we open the door to <strong>our 8th year of Giving, Sharing and Caring</strong>, we&rsquo;re inviting you to help write the next chapter of this story. We believe our best years are still ahead, and with your support, we can continue to empower single moms to grow, lead, create, and share their unique gifts with the world.</p>
-          <p>Your generosity fuels transformation.<br>Your support strengthens families.<br>Your giving changes futures.</p>
-          <p><strong>Join us&mdash;today and all year long&mdash;as we champion the incredible moms who are building brighter tomorrows for themselves and their children.</strong></p>
-        </div>
-      </div>
-      <div class="spotlight-actions">
-        <ul class="spotlight-facts">
-          <li><strong>$9,000</strong><span>Campaign goal</span></li>
-          <li><strong>8th</strong><span>Year serving moms</span></li>
-        </ul>
-        <div class="btn-row stack-mobile">
-          <a class="btn btn-accent" href="https://givebutter.com/0OvHKA" target="_blank" rel="noopener" data-donate-modal="https://givebutter.com/embed/c/0OvHKA" data-donate-title="Sisters S.W.A.P. Giving, Sharing, and Caring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.6 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.1 4.3 6.3C19.5 15.4 12 20 12 20z"/></svg> Donate now</a>
-          <a class="btn btn-outline" href="donate.html">Other ways to give</a>
-        </div>
-        <p class="spotlight-note">Secure giving through Givebutter. The form opens right here on our site.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
 <section class="section" aria-labelledby="about-title">
   <div class="container split wide-text">
     <div class="media-frame"><div class="media ratio-portrait"><img src="images/home-about.jpg" alt="Members of Sisters Sharing With A Purpose together at a gathering" loading="lazy" decoding="async"></div></div>
@@ -125,12 +117,18 @@
       <p>We're based in Murfreesboro, Tennessee, and work alongside Murfreesboro City Schools, Greenhouse Ministries, Patterson Park Community Center, Middle Tennessee State University, and other organizations, with partners outside the state as well.</p>
       </div>
       <ul class="chips" aria-label="Our values"><li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.6 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.1 4.3 6.3C19.5 15.4 12 20 12 20z"/></svg>Caring</li><li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.6 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.1 4.3 6.3C19.5 15.4 12 20 12 20z"/></svg>Trust</li><li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.6 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.1 4.3 6.3C19.5 15.4 12 20 12 20z"/></svg>Confidentiality</li><li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.6 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.1 4.3 6.3C19.5 15.4 12 20 12 20z"/></svg>Empowerment</li><li class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.6 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.1 4.3 6.3C19.5 15.4 12 20 12 20z"/></svg>Love</li></ul>
-      <p class="mt-2"><a class="text-link" href="about.html">More about our mission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <div class="btn-row stack-mobile mt-2 align-center">
+        <a class="btn btn-accent" href="donate.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.6 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.1 4.3 6.3C19.5 15.4 12 20 12 20z"/></svg> Support our Mission</a>
+        <a class="text-link" href="about.html">More about our mission <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="section section-soft" aria-labelledby="what-title">
+<section class="section section-soft section-photo-bg" aria-labelledby="what-title">
+  
+  <div class="section-photo" aria-hidden="true"><img src="images/home/fellowship-bg.jpg" alt="" width="1400" height="1050" loading="lazy" decoding="async"></div>
+  
   <div class="container">
     <div class="section-head center">
       <span class="eyebrow">What we do</span>
@@ -138,8 +136,8 @@
     </div>
     <div class="grid-3">
       <details class="card m-collapse">
-        <summary><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></div><h3>Monthly sharing sessions</h3></summary>
-        <p>On the fourth Thursday of every month, moms connect, share, and encourage one another over a meal, with free childcare.</p>
+        <summary><div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M21.5 20a6.5 6.5 0 0 0-4-6"/></svg></div><h3>Monthly gatherings</h3></summary>
+        <p>On the fourth Thursday of the month, moms connect, share, and encourage one another over a meal, with free childcare.</p>
       </details>
       <details class="card m-collapse">
         <summary><div class="card-icon accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><h3>Connection to resources</h3></summary>
@@ -153,33 +151,92 @@
   </div>
 </section>
 
-<section class="section section-lavender" aria-labelledby="impact-title">
+<section class="section section-lavender section-photo-bg" aria-labelledby="impact-title">
+  
+  <div class="section-photo" aria-hidden="true"><img src="images/home/stats-bg.jpg" alt="" width="1400" height="787" loading="lazy" decoding="async"></div>
+  
   <div class="container">
     <div class="section-head center">
       <span class="eyebrow">Our journey</span>
       <h2 id="impact-title">A circle that keeps growing</h2>
     </div>
-    <!-- Facts from the S.W.A.P. brochure and the In Review 2026 booklet (docs/). Keep in sync with donate.html. -->
+    <!-- Keep in sync with donate.html. 300+ moms reached is the board's working number (Nov 2026), to be checked
+         against Eventbrite and S.W.A.P.'s records. 60+ monthly gatherings is an estimate (monthly since Dec 2019)
+         awaiting the board's confirmed count. -->
     <ul class="stats">
-      <li><span class="stat-num">2016</span><span class="stat-label">Founded</span></li>
       <li><span class="stat-num">2019</span><span class="stat-label">First event as a 501(c)(3)</span></li>
-      <li><span class="stat-num">5</span><span class="stat-label">Mom Ambassadors</span></li>
-      <li><span class="stat-num">$500</span><span class="stat-label">Dream Again scholarships</span></li>
+      <li><span class="stat-num">300+</span><span class="stat-label">Single moms reached</span></li>
+      <li><span class="stat-num">60+</span><span class="stat-label">Monthly gatherings</span></li>
+      <li><span class="stat-num"><small>Since</small> 2026</span><span class="stat-label">Dream Again Scholarships</span></li>
     </ul>
   </div>
 </section>
 
-<section class="section" aria-labelledby="scholarship-callout-title">
-  <div class="container split wide-text">
-    <a class="media-frame media-frame--portrait media-frame--peek" href="resources.html#scholarship"><div class="media ratio-natural"><img src="images/resources/dream-again-scholarship-2026.jpg" alt="2026 Dream Again Scholarship Program flyer" width="1000" height="1294" loading="lazy" decoding="async"></div></a>
-    <div>
-      <span class="eyebrow">Now accepting applications</span>
-      <h2 id="scholarship-callout-title">2026 Dream Again Scholarship</h2>
-      <p class="lead">Moms going back to school can apply for up to $500 toward tuition, books, and other support, plus networking events along the way.</p>
-      <div class="btn-row stack-mobile mt-2">
-        <a class="btn btn-primary" href="resources.html#scholarship">Learn more and apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<section class="section" id="highlights" aria-label="Highlights">
+  <div class="container">
+    <!-- Rotating highlights (js/main.js "Rotators"). Each .rotator-slide is one slide; the dots are built from
+         each slide's data-title. Without JavaScript the slides simply stack. See README "Home highlights". -->
+    <div class="rotator" data-rotator aria-roledescription="carousel" aria-label="Highlights">
+      <div class="rotator-track" aria-live="off">
+
+        <article class="rotator-slide split wide-text is-active" role="group" aria-roledescription="slide" aria-label="1 of 4" data-title="Dream Again Scholarship">
+          <a class="media-frame media-frame--portrait media-frame--peek" href="resources.html#scholarship"><div class="media ratio-natural"><img src="images/resources/dream-again-scholarship-2026.jpg" alt="Dream Again Scholarship Program flyer" width="1000" height="1294" loading="lazy" decoding="async"></div></a>
+          <div>
+            <span class="eyebrow">Dream Again Scholarship</span>
+            <h2>2027 Dream Again Scholarship</h2>
+            <p class="lead">Moms going back to school can apply for up to $500 toward tuition, books, and other support, plus networking events along the way.</p>
+            <div class="btn-row stack-mobile mt-2">
+              <a class="btn btn-primary" href="resources.html#scholarship">Learn more and apply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="rotator-slide split wide-text" role="group" aria-roledescription="slide" aria-label="2 of 4" data-title="Community stories">
+          <a class="media-frame" href="gallery.html"><div class="media ratio-portrait"><img src="images/home/community-stories.jpg" alt="Two S.W.A.P. members smiling inside a Sisters Sharing With A Purpose photo frame" width="1200" height="583" loading="lazy" decoding="async"></div></a>
+          <div>
+            <span class="eyebrow">Community stories</span>
+            <h2>Sisters who show up for each other</h2>
+            <p class="lead">Every gathering adds to the story: moms who came once and kept coming, friendships that grew outside the room, and families who found the help they needed.</p>
+            <div class="btn-row stack-mobile mt-2">
+              <a class="btn btn-primary" href="gallery.html">See our stories <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="rotator-slide split wide-text" role="group" aria-roledescription="slide" aria-label="3 of 4" data-title="Moments from our gatherings">
+          <a class="moments" href="gallery.html" aria-label="Open the photo gallery">
+            <div class="media"><img src="images/home/moments-1.jpg" alt="Moms sharing a meal at a monthly gathering" width="900" height="561" loading="lazy" decoding="async"></div>
+            <div class="media"><img src="images/home/moments-2.jpg" alt="Two S.W.A.P. leaders at the Appreciation Celebration" width="900" height="506" loading="lazy" decoding="async"></div>
+            <div class="media"><img src="images/home/moments-3.jpg" alt="S.W.A.P. moms together at a private movie event" width="900" height="675" loading="lazy" decoding="async"></div>
+          </a>
+          <div>
+            <span class="eyebrow">Moments from our gatherings</span>
+            <h2>Food, fellowship, and real friendships</h2>
+            <p class="lead">Monthly gatherings, celebrations, movie nights, and more. Take a look at what happens when single moms come together.</p>
+            <div class="btn-row stack-mobile mt-2">
+              <a class="btn btn-primary" href="gallery.html">View the gallery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            </div>
+          </div>
+        </article>
+
+        <article class="rotator-slide split wide-text" role="group" aria-roledescription="slide" aria-label="4 of 4" data-title="Participant and partner highlight">
+          <div class="highlight-photo is-placeholder" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+            <span>Photo coming soon</span>
+          </div>
+          <figure class="highlight">
+            <span class="eyebrow">Participant &amp; partner highlight</span>
+            <blockquote><p>&ldquo;A quote from an Ambassador Mom, donor, or partner about why they&rsquo;re part of Sisters Sharing With A Purpose will appear here.&rdquo;</p></blockquote>
+            <figcaption><strong>Name coming soon</strong><span>Ambassador Mom &middot; or Partner</span></figcaption>
+          </figure>
+        </article>
+
       </div>
-      <p class="mt-2">Gave birth in Rutherford County in the last five years? <a class="text-link" href="resources.html#your-voice-matters">Share your story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+      <div class="rotator-controls">
+        <button class="rotator-arrow rotator-prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 6-6 6 6 6"/></svg></button>
+        <div class="rotator-dots"></div>
+        <button class="rotator-arrow rotator-next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+      </div>
     </div>
   </div>
 </section>
@@ -192,7 +249,8 @@
   <svg class="hero-butterfly" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M31 30C27 18 17 9 9 11c-6 2-5 12 0 18 4 5 12 6 22 4z" fill="#e27833"/><path d="M33 30c4-12 14-21 22-19 6 2 5 12 0 18-4 5-12 6-22 4z" fill="#e27833"/><path d="M31 34c-9 0-16 3-17 10-1 6 5 9 10 6 4-3 6-9 7-16z" fill="#6a3f8a"/><path d="M33 34c9 0 16 3 17 10 1 6-5 9-10 6-4-3-6-9-7-16z" fill="#6a3f8a"/><circle cx="15" cy="19" r="2.4" fill="#fff" opacity=".85"/><circle cx="49" cy="19" r="2.4" fill="#fff" opacity=".85"/><circle cx="21" cy="25" r="1.4" fill="#fff" opacity=".7"/><circle cx="43" cy="25" r="1.4" fill="#fff" opacity=".7"/><rect x="30.5" y="23" width="3" height="25" rx="1.5" fill="#2d1a3c"/><path d="M31 24c-1.5-5-4.5-8.5-8-9.5M33 24c1.5-5 4.5-8.5 8-9.5" stroke="#2d1a3c" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
   <div class="container container-narrow center">
     <span class="eyebrow">Let's get together</span>
-    <h2 id="together-title">We meet the fourth Thursday of every month</h2>
+    <h2 id="together-title">We meet the fourth Thursday of the month</h2>
+    <p class="next-meeting"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg> Next meeting scheduled for February 2027</p>
     <p class="lead">Join us from 6 to 8 pm at Patterson Park Community Center for fellowship, food, and conversations about resources in our community. Childcare is free for kids up to age 13.</p>
     <p class="muted" style="color:#cbb8db;font-size:.92rem">Dates may change for special events, so please register.</p>
     <div class="btn-row mt-2" style="justify-content:center">
@@ -209,21 +267,21 @@
     </div>
     <ol class="grid-3 steps">
       <li class="card step">
-        <div class="media ratio-wide"><img src="images/events/past-event-01.jpg" alt="Moms gathered at a S.W.A.P. sharing session" loading="lazy" decoding="async"></div>
+        <div class="media ratio-wide"><img src="images/events/past-event-01.jpg" alt="Moms gathered at a S.W.A.P. monthly gathering" width="3024" height="4032" loading="lazy" decoding="async"></div>
         <span class="step-num" aria-hidden="true">1</span>
-        <h3>Join a sharing session</h3>
+        <h3>Join a monthly gathering</h3>
         <p>Come as you are. Meet other moms, share a meal, and leave encouraged. Childcare is provided.</p>
         <div class="card-actions"><a class="btn btn-primary" href="events.html">See events</a></div>
       </li>
       <li class="card step">
-        <div class="media ratio-wide"><img src="images/volunteer-1.jpg" alt="S.W.A.P. volunteers at an event" loading="lazy" decoding="async"></div>
+        <div class="media ratio-wide"><img src="images/volunteer-1.jpg" alt="S.W.A.P. volunteers at an event" width="1400" height="840" loading="lazy" decoding="async"></div>
         <span class="step-num" aria-hidden="true">2</span>
         <h3>Volunteer your time</h3>
         <p>Help with childcare, mentoring, presenting, or event planning, and become part of a circle that shows up for single moms.</p>
         <div class="card-actions"><a class="btn btn-primary" href="volunteer.html">Volunteer</a></div>
       </li>
       <li class="card step">
-        <div class="media ratio-wide"><img src="images/donate-feature.png" alt="Support Sisters Sharing With A Purpose" loading="lazy" decoding="async"></div>
+        <div class="media ratio-wide"><img src="images/home/step-give.jpg" alt="S.W.A.P. board members at the Appreciation Celebration" width="1200" height="675" loading="lazy" decoding="async"></div>
         <span class="step-num" aria-hidden="true">3</span>
         <h3>Give to the mission</h3>
         <p>Your gift covers food, materials, and outreach so more mothers can find their sisters.</p>
@@ -234,20 +292,25 @@
   </div>
 </section>
 
-<section class="section donate-band" aria-labelledby="donate-band-title">
-  <div class="container split">
-    <div class="media-frame"><div class="media ratio-wide"><img src="images/butterfly.jpg" alt="A monarch butterfly resting on a flower" loading="lazy" decoding="async"></div></div>
-    <div>
-      <span class="eyebrow">Make a difference</span>
-      <h2 id="donate-band-title">Donate to the mission</h2>
-      <p class="lead">Your gift provides food and materials for our monthly gatherings and helps more single mothers in our community find their sisters.</p>
-      <div class="btn-row stack-mobile mt-2">
-        <a class="btn btn-primary" href="donate.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9.2C1.5 7.6 3.6 4.5 7 4.5c2 0 3.4 1.1 5 3 1.6-1.9 3-3 5-3 3.4 0 5.5 3.1 4.3 6.3C19.5 15.4 12 20 12 20z"/></svg> Donate</a>
-        <a class="btn btn-outline" href="volunteer.html">Volunteer instead</a>
-      </div>
+
+<section class="section supporters-section" aria-labelledby="supporters-title">
+  <div class="container">
+    <div class="section-head center">
+      <span class="eyebrow">Thank you</span>
+      <h2 id="supporters-title">Our generous supporters</h2>
+      <p class="muted">These donors and partners make our gatherings, scholarships, and outreach possible.</p>
     </div>
+    <ul class="logo-wall" aria-label="Supporter logos">
+      <li class="logo-placeholder">Supporter logo</li>
+      <li class="logo-placeholder">Supporter logo</li>
+      <li class="logo-placeholder">Supporter logo</li>
+      <li class="logo-placeholder">Supporter logo</li>
+      <li class="logo-placeholder">Supporter logo</li>
+      <li class="logo-placeholder">Supporter logo</li>
+    </ul>
   </div>
 </section>
+
 
 </main>
 <footer class="site-footer">
@@ -278,7 +341,7 @@
       <details class="m-collapse">
         <summary><h2>Subscribe for email updates</h2></summary>
         <div class="m-collapse-body">
-        <p>Get news about sharing sessions, events, and ways to help.</p>
+        <p>Get news about monthly gatherings, events, and ways to help.</p>
         <!-- Point this form's action at your email provider (e.g. Mailchimp) to collect real sign-ups. -->
         <form class="subscribe-form" action="#" method="post" data-form>
           <div class="subscribe">
@@ -299,6 +362,7 @@
         <li><a href="volunteer.html">Volunteer</a></li>
         <li><a href="donate.html">Donate</a></li>
         <li><a href="contact.html">Contact</a></li>
+        <li><a href="admin.html">Board sign-in</a></li>
       </ul>
     </div>
   </div>

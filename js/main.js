@@ -269,24 +269,28 @@
     });
   }
 
-  /* ---------- Hero carousel (home page) ----------
-     Two slides (headline, quote) with one round "next" button. A gold ring on the button fills up over
-     INTERVAL ms; when it's full the next slide shows and the ring starts again. The ring is driven by the
-     Web Animations API (element.animate), which restarts reliably in every browser, and its "finish" event
-     is the slide timer, so the ring and the slide change can never drift apart.
-     Pauses (ring frozen) while hovered, while keyboard focus is inside, and while the tab is hidden.
-     Clicking "next" moves on and restarts the countdown. No autoplay with "reduce motion" on. */
-  var carousel = document.querySelector(".hero-carousel");
-  if (carousel) {
-    var INTERVAL = 8000;
-    var slides = Array.prototype.slice.call(carousel.querySelectorAll(".hero-slide"));
-    var nextBtn = carousel.querySelector(".hero-next");
-    var ring = carousel.querySelector(".hero-ring-fill");
-    var live = carousel.querySelector(".hero-slides");
+  /* ---------- Rotators: hero carousel and home highlights ----------
+     One helper drives both. Each slide stays on screen for `interval` ms while a progress indicator fills
+     (the gold ring on the hero's "next" button, the orange fill in the current highlights dot). The indicator
+     is animated with the Web Animations API (element.animate), and its "finish" event is the slide timer, so
+     the indicator and the slide change can never drift apart. Browsers without element.animate fall back to
+     a plain timer. Pauses (indicator frozen) while hovered, while keyboard focus is inside, and while the
+     tab is hidden. No autoplay with "reduce motion" on. Without JavaScript the slides simply stack.
+
+     rotator(root, {
+       slides:   elements to rotate (the one with .is-active shows first),
+       live:     element whose aria-live changes (polite while a keyboard user drives it),
+       interval: ms per slide (default 8000),
+       progress: function (current) -> element to animate for that slide, or null,
+       frames:   keyframes for that element, from empty to full,
+       onShow:   function (current), called after each change
+     }) -> { show(i), step(delta) } */
+  function rotator(root, o) {
+    var slides = o.slides;
+    var INTERVAL = o.interval || 8000;
     var autoplay = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    var canAnimate = !!(ring && ring.animate);
     var current = 0;
-    var ringAnim = null;
+    var anim = null;
     var timer = null;          // fallback timer, only for browsers without element.animate
     var startedAt = 0;
     var remaining = INTERVAL;
@@ -305,19 +309,17 @@
       timer = setTimeout(function () { timer = null; show(current + 1); }, remaining);
     };
     var stopCountdown = function () {
-      if (ringAnim) { ringAnim.onfinish = null; ringAnim.cancel(); ringAnim = null; } // cancel = ring back to empty
+      if (anim) { anim.onfinish = null; anim.cancel(); anim = null; } // cancel = indicator back to empty
       if (timer) { clearTimeout(timer); timer = null; }
     };
     var startCountdown = function () {
       stopCountdown();
       if (!autoplay) return;
-      if (canAnimate) {
-        ringAnim = ring.animate(
-          [{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }],
-          { duration: INTERVAL, easing: "linear", fill: "forwards" }
-        );
-        ringAnim.onfinish = function () { show(current + 1); };
-        if (isHeld()) ringAnim.pause();
+      var el = o.progress ? o.progress(current) : null;
+      if (el && el.animate) {
+        anim = el.animate(o.frames, { duration: INTERVAL, easing: "linear", fill: "forwards" });
+        anim.onfinish = function () { show(current + 1); };
+        if (isHeld()) anim.pause();
       } else {
         remaining = INTERVAL;
         if (!isHeld()) resumeTimer();
@@ -325,13 +327,13 @@
     };
     var syncHold = function () {
       var held = isHeld();
-      carousel.classList.toggle("is-paused", held && autoplay);
+      root.classList.toggle("is-paused", held && autoplay);
       // Announce slide changes when a keyboard user is driving, not while it rotates on its own.
-      live.setAttribute("aria-live", autoplay && !keyboardInside ? "off" : "polite");
-      if (ringAnim) {
-        if (held && ringAnim.playState === "running") ringAnim.pause();
-        else if (!held && ringAnim.playState === "paused") ringAnim.play();
-      } else if (!canAnimate && autoplay) {
+      if (o.live) o.live.setAttribute("aria-live", autoplay && !keyboardInside ? "off" : "polite");
+      if (anim) {
+        if (held && anim.playState === "running") anim.pause();
+        else if (!held && anim.playState === "paused") anim.play();
+      } else if (autoplay) {
         if (held) pauseTimer(); else resumeTimer();
       }
     };
@@ -340,39 +342,170 @@
       slides.forEach(function (s, n) {
         var on = n === current;
         s.classList.toggle("is-active", on);
-        s.toggleAttribute("inert", !on); // hidden slide's links can't be tabbed to
+        s.toggleAttribute("inert", !on); // hidden slides' links can't be tabbed to
         if (on) s.removeAttribute("aria-hidden"); else s.setAttribute("aria-hidden", "true");
       });
+      if (o.onShow) o.onShow(current);
       startCountdown();
     }
 
-    nextBtn.addEventListener("click", function () { show(current + 1); });
-    nextBtn.addEventListener("keydown", function (e) {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault();
-      show(current + (e.key === "ArrowRight" ? 1 : -1));
-    });
-    carousel.addEventListener("mouseenter", function () { hovering = true; syncHold(); });
-    carousel.addEventListener("mouseleave", function () { hovering = false; syncHold(); });
-    // Only keyboard focus pauses it. A mouse click also focuses the button in some browsers,
+    root.addEventListener("mouseenter", function () { hovering = true; syncHold(); });
+    root.addEventListener("mouseleave", function () { hovering = false; syncHold(); });
+    // Only keyboard focus pauses it. A mouse click also focuses a button in some browsers,
     // and that shouldn't leave the slideshow frozen after the pointer moves away.
-    carousel.addEventListener("focusin", function (e) {
+    root.addEventListener("focusin", function (e) {
       var kb = true;
       try { kb = e.target.matches(":focus-visible"); } catch (err) { /* older browsers: treat as keyboard */ }
       keyboardInside = kb;
       syncHold();
     });
-    carousel.addEventListener("focusout", function (e) {
-      if (!carousel.contains(e.relatedTarget)) { keyboardInside = false; syncHold(); }
+    root.addEventListener("focusout", function (e) {
+      if (!root.contains(e.relatedTarget)) { keyboardInside = false; syncHold(); }
     });
     document.addEventListener("visibilitychange", syncHold);
 
-    // Slide 1 is already showing (and rising in via CSS); this sets up inert/aria state and starts the ring.
-    carousel.classList.add("is-ready");
-    carousel.classList.toggle("is-stopped", !autoplay);
+    // The first slide is already showing; this sets up inert/aria state and starts the countdown.
+    root.classList.add("is-ready");
+    root.classList.toggle("is-stopped", !autoplay);
     syncHold();
     show(0);
+    return { show: show, step: function (d) { show(current + d); } };
   }
+  // Left/right arrow keys on a control move between slides.
+  function arrowKeys(el, r) {
+    el.addEventListener("keydown", function (e) {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      r.step(e.key === "ArrowRight" ? 1 : -1);
+    });
+  }
+
+  // Hero (home page): headline and quote slides, one round "next" button with a gold ring.
+  var carousel = document.querySelector(".hero-carousel");
+  if (carousel) {
+    var heroRing = carousel.querySelector(".hero-ring-fill");
+    var hero = rotator(carousel, {
+      slides: Array.prototype.slice.call(carousel.querySelectorAll(".hero-slide")),
+      live: carousel.querySelector(".hero-slides"),
+      progress: function () { return heroRing; },
+      frames: [{ strokeDashoffset: 100 }, { strokeDashoffset: 0 }]
+    });
+    var heroNext = carousel.querySelector(".hero-next");
+    heroNext.addEventListener("click", function () { hero.step(1); });
+    arrowKeys(heroNext, hero);
+  }
+
+  /* ---------- Hero video reel (home page) ----------
+     The <video> clips in .hero-reel play one after another, then start over. About FADE seconds before a
+     clip ends, the next one starts and fades in over it (CSS: .hero-reel video.is-playing). Each clip is
+     fetched only while the one before it plays (preload="none" until then). Plays only while the hero is on
+     screen and the tab is visible. Visitors who ask for reduced motion or turn on data saver keep the still
+     <img> (clip 1's first frame) and nothing downloads. A clip that fails to load or play is skipped; if none
+     will play, the still stays. */
+  (function () { // own scope: these names must not collide with the rest of this file
+  var reel = document.querySelector(".hero-reel");
+  var reelClips = reel ? Array.prototype.slice.call(reel.querySelectorAll("video")) : [];
+  var saveData = !!(navigator.connection && navigator.connection.saveData);
+  if (reelClips.length && !saveData && !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
+      typeof reelClips[0].play === "function") {
+    var FADE = 0.8;
+    var clipIndex = 0;
+    var prevClip = null;
+    var failed = 0;
+    var onScreen = true;
+    var current = function () { return reelClips[clipIndex]; };
+    var canPlay = function () { return onScreen && !document.hidden; };
+    var warm = function (v) { if (v.preload !== "auto") { v.preload = "auto"; v.load(); } };
+    var play = function (v) {
+      v.muted = true; // required for autoplay, even with the attribute
+      var p = v.play();
+      if (p && p.catch) p.catch(function () { skip(v); });
+    };
+    var start = function (i) {
+      prevClip = current();
+      clipIndex = (i + reelClips.length) % reelClips.length;
+      var v = current();
+      warm(v);
+      v.currentTime = 0;
+      if (canPlay()) play(v);
+    };
+    var skip = function (v) {
+      if (v !== current() || !canPlay()) return;
+      failed++;
+      if (failed >= reelClips.length) { reel.classList.remove("is-playing"); return; } // none will play: keep the still
+      start(clipIndex + 1);
+    };
+
+    reelClips.forEach(function (v) {
+      // Whenever the current clip actually starts, show it, fade out the one before, and fetch the next.
+      v.addEventListener("playing", function () {
+        if (v !== current()) return;
+        v.dataset.handedOff = "0";
+        failed = 0;
+        reel.classList.add("is-playing");
+        reelClips.forEach(function (c) { c.classList.toggle("is-playing", c === v); });
+        var prev = prevClip;
+        prevClip = null;
+        if (prev && prev !== v) setTimeout(function () { prev.pause(); prev.currentTime = 0; }, FADE * 1000);
+        warm(reelClips[(clipIndex + 1) % reelClips.length]);
+      });
+      v.addEventListener("timeupdate", function () {
+        if (v !== current() || v.dataset.handedOff === "1" || !v.duration) return;
+        if (v.duration - v.currentTime <= FADE) { v.dataset.handedOff = "1"; start(clipIndex + 1); }
+      });
+      v.addEventListener("ended", function () { if (v === current()) start(clipIndex + 1); }); // if timeupdate came too late
+      // A clip that can't load: the video's own error, or its last <source> failing (earlier ones fall through).
+      v.addEventListener("error", function () { skip(v); });
+      var lastSource = v.querySelector("source:last-of-type");
+      if (lastSource) lastSource.addEventListener("error", function () { skip(v); });
+    });
+
+    var syncReel = function () {
+      var v = current();
+      if (canPlay()) { if (v.paused) play(v); }
+      else if (!v.paused) v.pause();
+    };
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        onScreen = entries[0].isIntersecting;
+        syncReel();
+      }).observe(reel);
+    }
+    document.addEventListener("visibilitychange", syncReel);
+    start(0);
+  }
+  })();
+
+  // Highlights (home page): prev/next arrows plus one dot per slide, built from each slide's data-title.
+  document.querySelectorAll("[data-rotator]").forEach(function (root) {
+    var slides = Array.prototype.slice.call(root.querySelectorAll(".rotator-slide"));
+    if (slides.length < 2) return;
+    var dotsBox = root.querySelector(".rotator-dots");
+    var dots = slides.map(function (s, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "rotator-dot";
+      b.setAttribute("aria-label", "Slide " + (i + 1) + ": " + (s.getAttribute("data-title") || ""));
+      b.innerHTML = '<span class="rotator-dot-fill" aria-hidden="true"></span>';
+      dotsBox.appendChild(b);
+      return b;
+    });
+    var r = rotator(root, {
+      slides: slides,
+      live: root.querySelector(".rotator-track"),
+      interval: 9000,
+      progress: function (i) { return dots[i].firstChild; },
+      frames: [{ transform: "scaleX(0)" }, { transform: "scaleX(1)" }],
+      onShow: function (i) {
+        dots.forEach(function (d, n) { if (n === i) d.setAttribute("aria-current", "true"); else d.removeAttribute("aria-current"); });
+      }
+    });
+    dots.forEach(function (d, i) { d.addEventListener("click", function () { r.show(i); }); arrowKeys(d, r); });
+    var prev = root.querySelector(".rotator-prev"), next = root.querySelector(".rotator-next");
+    prev.addEventListener("click", function () { r.step(-1); });
+    next.addEventListener("click", function () { r.step(1); });
+    arrowKeys(prev, r); arrowKeys(next, r);
+  });
 
   /* ---------- Phone-only collapsing ----------
      Below 720px, long content folds away; at 720px and up everything is open, as before.
@@ -500,7 +633,7 @@
      into small movements of the layers inside (butterflies, photos, frames). To add a section, give it
      data-parallax and write a rule for its layers. Phones, tablets and reduced-motion visitors get nothing. */
   var PARALLAX_ON = window.matchMedia("(min-width: 960px) and (hover: hover) and (prefers-reduced-motion: no-preference)");
-  var layers = Array.prototype.slice.call(document.querySelectorAll(".hero--butterfly, .page-hero, .feature-band, .media-frame, [data-parallax]"));
+  var layers = Array.prototype.slice.call(document.querySelectorAll(".hero--media, .page-hero, .feature-band, .media-frame, [data-parallax]"));
   if (layers.length && "IntersectionObserver" in window) {
     var onScreen = [];
     var ticking = false;

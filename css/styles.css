@@ -289,32 +289,26 @@ figcaption { font-size: .9rem; color: var(--ink-muted); margin-top: .6rem; }
   background: radial-gradient(circle at 85% 30%, var(--plum-700), var(--plum-900) 60%);
 }
 .hero-media { position: absolute; inset: 0; z-index: -2; }
-.hero-media img { width: 100%; height: 100%; object-fit: cover; }
+.hero-media :is(img, video) { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 65% 40%; }
 .hero-media.is-missing img { display: none; }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(100deg, rgba(31, 16, 41, .94) 0%, rgba(45, 26, 60, .8) 48%, rgba(81, 47, 107, .35) 100%);
 }
 @media (max-width: 719px) {
-  .hero::before { background: linear-gradient(180deg, rgba(31, 16, 41, .78) 0%, rgba(31, 16, 41, .92) 100%); }
+  .hero::before { background: linear-gradient(180deg, rgba(31, 16, 41, .5) 0%, rgba(31, 16, 41, .72) 45%, rgba(31, 16, 41, .9) 100%); }
 }
 .hero-content { max-width: 680px; }
 .hero h1 { color: #fff; margin-bottom: .35em; }
 .hero h1 em { display: block; font-style: italic; color: var(--gold-400); font-weight: 500; }
 .hero .lead { color: #e8ddf1; margin-bottom: 2rem; max-width: 560px; }
-/* Home hero: animated purple butterfly beside the headline (images/heroes, see README "Home hero") */
-/* Glow sits behind the text; the right side stays --plum-950, the GIF's own background, so the art has no visible edge. */
-.hero--butterfly { background: radial-gradient(ellipse at 12% 25%, var(--plum-800), var(--plum-950) 58%); }
-.hero--butterfly::before { content: none; }
-.hero-art {
-  position: absolute; z-index: -1; top: 50%; right: -2vw; transform: translateY(-50%);
-  width: min(60vw, 780px); pointer-events: none;
-}
-.hero-art img {
-  display: block; width: 100%; height: auto;
-  -webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
-          mask-image: radial-gradient(closest-side, #000 55%, transparent 100%);
-}
+/* Home hero: full-bleed photo or video from a real S.W.A.P. event (.hero-media, see README "Home hero"),
+   under the plum gradient from .hero::before so the headline stays readable. */
+.hero--media .hero-media { background: var(--plum-900); }
+/* Video reel (js/main.js "Hero video reel"): the clips stack over the still <img>; the playing one fades in. */
+.hero-reel img, .hero-reel video { position: absolute; inset: 0; }
+.hero-reel video { opacity: 0; transition: opacity .8s ease; }
+.hero-reel video.is-playing { opacity: 1; }
 /* Home hero carousel: slide 1 = headline, slide 2 = Maya Angelou quote (js/main.js "Hero carousel").
    html.js is set by an inline script in index.html before the page draws, so the slides are stacked and the
    quote hidden from the very first frame (no flash). Without JavaScript both slides stack; the controls
@@ -361,12 +355,6 @@ figcaption { font-size: .9rem; color: var(--ink-muted); margin-top: .6rem; }
   .js .hero-carousel .rise,
   .js .hero-carousel .is-active .rise { transform: none; animation: none; transition: opacity .2s ease; }
 }
-@media (max-width: 959.98px) {
-  /* Phones and tablets: below the buttons, centered, instead of behind the text.
-     The bottom padding reserves room so the carousel controls always sit above the butterfly. */
-  .hero--butterfly { padding-bottom: max(200px, calc(min(100vw, 560px) * .55)); } /* scales with the butterfly below */
-  .hero-art { width: min(100vw, 560px); right: 50%; top: auto; bottom: -40px; transform: translateX(50%); opacity: .85; }
-}
 .hero-butterfly {
   position: absolute; right: -40px; bottom: -30px; width: min(46vw, 520px); opacity: .14; z-index: -1; pointer-events: none;
 }
@@ -375,7 +363,7 @@ figcaption { font-size: .9rem; color: var(--ink-muted); margin-top: .6rem; }
 .page-hero {
   position: relative; isolation: isolate; overflow: hidden; color: #fff;
   padding-block: clamp(64px, 10vw, 120px) clamp(56px, 8vw, 96px);
-  /* Same plum as the home hero (.hero--butterfly); no banner photo. */
+  /* Deep plum header with no banner photo. */
   background: radial-gradient(ellipse at 12% 25%, var(--plum-800), var(--plum-950) 58%);
 }
 .page-hero h1 { color: #fff; margin-bottom: .25em; }
@@ -473,7 +461,7 @@ figcaption { font-size: .9rem; color: var(--ink-muted); margin-top: .6rem; }
 .form-row { display: grid; gap: 16px; }
 @media (min-width: 560px) { .form-row.two { grid-template-columns: 1fr 1fr; } }
 .field label { display: block; margin-bottom: 6px; font-weight: 800; font-size: .9rem; color: var(--plum-900); }
-.field .optional { font-weight: 600; color: var(--ink-muted); }
+:is(.field, .check-group) .optional { font-weight: 600; color: var(--ink-muted); }
 .field input, .field textarea, .field select {
   width: 100%; padding: 12px 14px; font-size: 16px; /* 16px stops iOS zoom */
   background: #fff; border: 1.5px solid #d6cbe0; border-radius: 10px;
@@ -873,8 +861,8 @@ body.nav-open .announce { display: none; } /* lets the mobile menu panel fill th
    and sets --p on each parallax section: -1 as it enters at the bottom, 0 centered, 1 leaving at the top.
    Each rule below turns --p into a small movement, so layers drift at different speeds.
    ========================================================================== */
-.parallax-on .hero--butterfly .hero-art img { transform: translate3d(0, calc(var(--p, 0) * 180px), 0); will-change: transform; }
-.parallax-on .hero--butterfly .hero-slides { transform: translate3d(0, calc(max(var(--p, 0), 0) * -110px), 0); opacity: calc(1 - max(var(--p, 0), 0) * .9); }
+.parallax-on .hero--media .hero-media :is(img, video) { transform: scale(1.12) translate3d(0, calc(var(--p, 0) * 60px), 0); will-change: transform; }
+.parallax-on .hero--media .hero-slides { transform: translate3d(0, calc(max(var(--p, 0), 0) * -110px), 0); opacity: calc(1 - max(var(--p, 0), 0) * .9); }
 .parallax-on .page-hero .page-hero-art { transform: translate3d(0, calc(var(--p, 0) * 160px), 0) rotate(calc(var(--p, 0) * -18deg)); will-change: transform; }
 .parallax-on .page-hero > .container { transform: translate3d(0, calc(max(var(--p, 0), 0) * -70px), 0); opacity: calc(1 - max(var(--p, 0), 0) * .8); }
 .parallax-on .feature-band .hero-butterfly { transform: translate3d(0, calc(var(--p, 0) * -150px), 0) rotate(calc(var(--p, 0) * 20deg)); will-change: transform; }
@@ -911,6 +899,117 @@ body.nav-open .announce { display: none; } /* lets the mobile menu panel fill th
   .section-intro { margin: 0 0 1.25rem; }
   .m-section > .m-collapse-body, .m-section > summary + * { margin-top: 1.25rem; }
 }
+
+/* ---------- Faded event photo behind a section ----------
+   <section class="section section-photo-bg"><div class="section-photo" aria-hidden="true"><img ...></div>...
+   The section's own background color shows through the faded photo. */
+.section-photo-bg { position: relative; isolation: isolate; overflow: hidden; }
+.section-photo { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.section-photo img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .16; filter: saturate(.7); }
+.section-photo::after { /* soften the edges into the neighbouring sections */
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, var(--photo-fade, var(--bg-soft)) 0%, transparent 22%, transparent 78%, var(--photo-fade, var(--bg-soft)) 100%);
+}
+.section-lavender.section-photo-bg { --photo-fade: var(--plum-50); }
+.stat-num small { font-size: .45em; font-weight: 650; letter-spacing: 0; }
+
+/* ---------- Buttons beside a text link ---------- */
+.btn-row.align-center { align-items: center; column-gap: 24px; }
+
+/* ---------- Rotating highlights (home; js/main.js "Rotators") ----------
+   Slides stack in one grid cell so the box is as tall as the tallest slide and nothing jumps.
+   Without JavaScript they simply stack, one after another. */
+.rotator-slide + .rotator-slide { margin-top: clamp(48px, 6vw, 80px); }
+.js .rotator .rotator-track { display: grid; }
+.js .rotator .rotator-slide { grid-area: 1 / 1; margin: 0; }
+.js .rotator .rotator-slide:not(.is-active) { opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; }
+.js .rotator .rotator-slide.is-active { opacity: 1; visibility: visible; transition: opacity .6s ease .15s; }
+.rotator-controls { display: none; align-items: center; justify-content: center; gap: 8px; margin-top: clamp(24px, 4vw, 40px); }
+.rotator.is-ready .rotator-controls { display: flex; }
+.rotator-arrow {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border-radius: 50%;
+  border: 1.5px solid var(--plum-200); background: #fff; color: var(--plum-700); cursor: pointer; transition: background .2s, color .2s, border-color .2s;
+}
+.rotator-arrow:hover { background: var(--plum-700); border-color: var(--plum-700); color: #fff; }
+.rotator-arrow svg { width: 20px; height: 20px; }
+.rotator-dots { display: flex; }
+/* Each dot is a 44px tap target; the visible pill is drawn inside. The current one stretches and its
+   orange fill grows over the slide's time on screen (animated by js/main.js). */
+.rotator-dot { position: relative; display: grid; place-items: center; width: 32px; height: 44px; padding: 0; border: 0; background: none; cursor: pointer; transition: width .3s; }
+.rotator-dot::before { content: ""; width: 10px; height: 10px; border-radius: 999px; background: var(--plum-200); transition: width .3s, background .3s; }
+.rotator-dot:hover::before { background: var(--plum-400); }
+.rotator-dot[aria-current="true"] { width: 52px; }
+.rotator-dot[aria-current="true"]::before { width: 40px; }
+.rotator-dot-fill {
+  position: absolute; left: 6px; top: 17px; width: 40px; height: 10px; border-radius: 999px;
+  background: var(--monarch-500); transform: scaleX(0); transform-origin: left center; display: none;
+}
+.rotator-dot[aria-current="true"] .rotator-dot-fill { display: block; }
+.rotator.is-stopped .rotator-dot[aria-current="true"]::before { background: var(--plum-700); }
+
+/* Slide 3: photo collage */
+.moments { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 3fr 2fr; gap: 12px; aspect-ratio: 4 / 5; }
+.moments .media { aspect-ratio: auto; height: 100%; border-radius: var(--radius); }
+.moments .media:first-child { grid-column: 1 / -1; }
+.moments img { transition: transform .4s ease; }
+.moments:hover img { transform: scale(1.03); }
+
+/* Slide 4: participant / partner highlight */
+.highlight-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); }
+.highlight-photo .media { height: 100%; aspect-ratio: auto; }
+.highlight-photo.is-placeholder {
+  display: grid; place-content: center; justify-items: center; gap: 12px;
+  background: linear-gradient(135deg, var(--plum-100), var(--gold-100)); border: 2px dashed var(--plum-200);
+  color: var(--plum-400); font-weight: 800; font-size: .85rem; letter-spacing: .12em; text-transform: uppercase;
+}
+.highlight-photo.is-placeholder svg { width: 96px; height: 96px; }
+.highlight { margin: 0; }
+.highlight blockquote { margin: 0 0 1.5rem; }
+.highlight blockquote p { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.35rem, 1vw + 1rem, 1.9rem); line-height: 1.35; color: var(--plum-900); }
+.highlight figcaption { display: flex; flex-direction: column; gap: 2px; padding-left: 16px; border-left: 3px solid var(--monarch-500); }
+.highlight figcaption strong { color: var(--plum-900); font-size: 1.05rem; }
+.highlight figcaption span { color: var(--ink-muted); font-size: .92rem; }
+@media (max-width: 879.98px) {
+  .moments, .highlight-photo { aspect-ratio: 16 / 10; }
+  .highlight-photo.is-placeholder svg { width: 56px; height: 56px; }
+}
+
+/* ---------- "Let's get together": next meeting badge ---------- */
+.next-meeting {
+  display: inline-flex; align-items: center; gap: 8px; margin: 0 0 1.25rem; padding: 8px 18px; border-radius: 999px;
+  background: rgba(243, 191, 79, .12); border: 1px solid rgba(243, 191, 79, .45); color: var(--gold-400); font-weight: 800;
+}
+.next-meeting svg { width: 18px; height: 18px; flex: none; }
+
+/* ---------- Supporter logos (home and donate) ---------- */
+/* Centered rows, so one or two logos look as deliberate as a full row. */
+.logo-wall { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; list-style: none; margin: 0; padding: 0; }
+.logo-wall li { flex: 0 1 calc(50% - 8px); }
+@media (min-width: 720px) { .logo-wall li { flex-basis: calc((100% - 32px) / 3); } }
+@media (min-width: 1080px) { .logo-wall li { flex-basis: calc((100% - 80px) / 6); } }
+.logo-wall li { display: grid; place-items: center; min-height: 112px; padding: 18px; border-radius: var(--radius); background: #fff; border: 1px solid var(--plum-100); text-align: center; }
+.logo-wall a { display: grid; place-items: center; width: 100%; height: 100%; }
+.logo-wall img { max-width: 100%; max-height: 64px; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: .75; transition: filter .25s, opacity .25s; }
+.logo-wall a:is(:hover, :focus-visible) img { filter: none; opacity: 1; }
+.logo-wall .logo-placeholder { background: var(--plum-50); border: 1.5px dashed var(--plum-200); color: var(--ink-muted); font-size: .85rem; font-weight: 700; }
+
+/* ---------- Interest sign-up form (contact) ---------- */
+.check-group { border: 0; margin: 0; padding: 0; min-width: 0; }
+.check-group legend { margin-bottom: 8px; padding: 0; font-weight: 800; font-size: .9rem; color: var(--plum-900); }
+.check-list { display: grid; gap: 8px; }
+@media (min-width: 560px) { .check-list { grid-template-columns: 1fr 1fr; } }
+.check { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 8px 14px; border-radius: 12px; border: 1.5px solid var(--plum-100); background: #fff; cursor: pointer; font-weight: 600; }
+.check:has(input:checked) { border-color: var(--plum-600); background: var(--plum-50); }
+.check input { width: 20px; height: 20px; flex: none; margin: 0; accent-color: var(--plum-700); }
+
+/* ---------- Community resources (resources page) ---------- */
+.community-card .post-body { gap: 10px; }
+.community-card .community-icon { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: var(--plum-100); color: var(--plum-700); }
+.community-card:nth-child(even) .community-icon { background: var(--monarch-100); color: var(--monarch-700); }
+.community-card .community-icon svg { width: 24px; height: 24px; }
+.community-card .post-excerpt { -webkit-line-clamp: unset; }
+.community-card .text-link { margin-top: auto; padding-top: 6px; }
+.resources-note { margin: clamp(20px, 3vw, 28px) 0 0; font-size: .95rem; color: var(--ink-muted); }
 
 /* ---------- Phone compaction (less scrolling, same content) ---------- */
 @media (max-width: 719.98px) {
@@ -1002,3 +1101,14 @@ body.nav-open .announce { display: none; } /* lets the mobile menu panel fill th
 @media (prefers-reduced-motion: reduce) {
   .reveal-ready .reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ---------- Post pages and board sign-in ---------- */
+.post-article .post-cover { margin-bottom: clamp(24px, 4vw, 40px); border-radius: var(--radius-lg); }
+.post-content { font-size: 1.08rem; line-height: 1.75; }
+.post-content :is(h2, h3, h4) { margin-top: 1.6em; }
+.post-content img { display: block; height: auto; margin: 1.5rem 0; border-radius: var(--radius); }
+.post-content blockquote { margin: 1.5rem 0; padding-left: 1.25rem; border-left: 3px solid var(--monarch-500); font-style: italic; color: var(--plum-900); }
+.post-content figure { margin: 1.5rem 0; }
+.post-content figcaption { font-size: .9rem; color: var(--ink-muted); }
+.admin-card h2 { margin-bottom: .4em; }
+.admin-steps { padding-left: 1.25rem; display: grid; gap: .6rem; }

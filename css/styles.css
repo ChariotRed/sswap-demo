@@ -299,8 +299,9 @@ figcaption { font-size: .9rem; color: var(--ink-muted); margin-top: .6rem; }
   .hero::before { background: linear-gradient(180deg, rgba(31, 16, 41, .5) 0%, rgba(31, 16, 41, .72) 45%, rgba(31, 16, 41, .9) 100%); }
 }
 .hero-content { max-width: 680px; }
-.hero h1 { color: #fff; margin-bottom: .35em; }
-.hero h1 em { display: block; font-style: italic; color: var(--gold-400); font-weight: 500; }
+.hero h1, .hero .hero-title { color: #fff; margin-bottom: .35em; }
+.hero h1 em, .hero .hero-title em { display: block; font-style: italic; color: var(--gold-400); font-weight: 500; }
+.hero .hero-title { font-size: clamp(2.25rem, 4.5vw + 1rem, 4rem); } /* slide 3's h2, sized like the h1 */
 .hero .lead { color: #e8ddf1; margin-bottom: 2rem; max-width: 560px; }
 /* Home hero: full-bleed photo or video from a real S.W.A.P. event (.hero-media, see README "Home hero"),
    under the plum gradient from .hero::before so the headline stays readable. */
@@ -309,12 +310,14 @@ figcaption { font-size: .9rem; color: var(--ink-muted); margin-top: .6rem; }
 .hero-reel img, .hero-reel video { position: absolute; inset: 0; }
 .hero-reel video { opacity: 0; transition: opacity .8s ease; }
 .hero-reel video.is-playing { opacity: 1; }
-/* Home hero carousel: slide 1 = headline, slide 2 = Maya Angelou quote (js/main.js "Hero carousel").
+/* Home hero carousel: slide 1 = headline, slide 2 = Maya Angelou quote, slide 3 = infant health report
+   (js/main.js "Hero carousel").
    html.js is set by an inline script in index.html before the page draws, so the slides are stacked and the
-   quote hidden from the very first frame (no flash). Without JavaScript both slides stack; the controls
+   other slides hidden from the very first frame (no flash). Without JavaScript the slides stack; the controls
    appear only once js/main.js adds .is-ready. */
 .hero-slide--quote { margin: 2.5rem 0 0; max-width: 680px; }
 .hero-slide--quote blockquote { margin: 0; }
+.hero-slide--report { margin-top: 2.5rem; }
 .hero-slide--quote p { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.4rem, 1.2vw + 1rem, 2.1rem); line-height: 1.32; color: #f3ecf8; }
 .hero-slide--quote p .rise { display: block; text-wrap: balance; }
 .hero-slide--quote figcaption { display: flex; align-items: center; gap: 12px; margin-top: 1.25rem; font-size: .8rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--gold-400); }

@@ -531,6 +531,10 @@ figcaption { font-size: .9rem; color: var(--ink-muted); margin-top: .6rem; }
 .photo-grid .tile:hover .media img { transform: scale(1.04); }
 .photo-grid.single { grid-template-columns: 1fr; max-width: 640px; }
 .photo-grid.single .media { aspect-ratio: 4 / 3; }
+.album-videos { display: flex; flex-wrap: wrap; gap: 24px; }
+.album-videos + .photo-grid { margin-top: 24px; }
+.album-videos figure { margin: 0; max-width: 100%; }
+.album-videos video { width: auto; height: auto; max-width: 100%; max-height: min(75vh, 640px); border-radius: var(--radius); background: var(--plum-900); }
 
 .album-nav {
   position: sticky; top: var(--header-h); z-index: 20;
@@ -989,11 +993,44 @@ body.nav-open .announce { display: none; } /* lets the mobile menu panel fill th
 .logo-wall { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; list-style: none; margin: 0; padding: 0; }
 .logo-wall li { flex: 0 1 calc(50% - 8px); }
 @media (min-width: 720px) { .logo-wall li { flex-basis: calc((100% - 32px) / 3); } }
-@media (min-width: 1080px) { .logo-wall li { flex-basis: calc((100% - 80px) / 6); } }
+@media (min-width: 1080px) { .logo-wall li { flex-basis: calc((100% - 48px) / 4); } }
 .logo-wall li { display: grid; place-items: center; min-height: 112px; padding: 18px; border-radius: var(--radius); background: #fff; border: 1px solid var(--plum-100); text-align: center; }
 .logo-wall a { display: grid; place-items: center; width: 100%; height: 100%; }
-.logo-wall img { max-width: 100%; max-height: 64px; width: auto; height: auto; object-fit: contain; filter: grayscale(1); opacity: .75; transition: filter .25s, opacity .25s; }
-.logo-wall a:is(:hover, :focus-visible) img { filter: none; opacity: 1; }
+/* Logos keep their own colors: most brands don't allow recolored versions. */
+.logo-wall img { max-width: 100%; max-height: 92px; width: auto; height: auto; object-fit: contain; }
+.logo-wall a { text-decoration: none; }
+.logo-wall .logo-name { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; line-height: 1.3; color: var(--plum-900); text-wrap: balance; }
+
+/* ---------- Donor thank-you (slide 2 of the donate page banner) ---------- */
+/* Both slides share one space, so this one stays compact: on phones the photo is small, beside the heading. */
+.donor-thanks { display: grid; grid-template-columns: 1fr 128px; gap: 16px; align-items: center; }
+.donor-thanks h2 { margin: 0; color: #fff; font-size: 1.35rem; line-height: 1.18; text-wrap: balance; }
+.donor-thanks img { width: 100%; height: auto; border-radius: var(--radius); }
+.page-hero .donor-thanks-caption { margin-top: .5rem; font-size: .9rem; }
+.donor-thanks-text { grid-column: 1 / -1; }
+.donor-thanks h2, .donor-thanks-text { text-wrap: pretty; }
+/* The butterfly would poke out from behind the photo, so it fades out for this slide. */
+.page-hero.hero-carousel .page-hero-art { transition: opacity .5s ease; }
+.js .page-hero:has(.donor-thanks.is-active) .page-hero-art { opacity: 0; }
+.page-hero.hero-carousel .hero-slide { align-self: start; }
+html:not(.js) .donor-thanks { margin-top: 2.5rem; } /* no JavaScript: the slides stack */
+@media (min-width: 720px) {
+  .page-hero.hero-carousel .hero-slide { align-self: center; }
+  .donor-thanks { grid-template-columns: 1fr minmax(0, 42%); grid-template-rows: auto auto; gap: 14px clamp(32px, 4.5vw, 56px); }
+  /* Negative margins center the photo in the whole banner, not just beside the text, without making the banner taller. */
+  .donor-thanks-photo { grid-column: 2; grid-row: 1 / span 2; justify-self: end; max-width: 470px; margin-block: -66px -60px; }
+  .donor-thanks-head { align-self: end; }
+  .donor-thanks-text { grid-column: 1; align-self: start; }
+  .donor-thanks h2 { font-size: clamp(1.8rem, 2vw + 1rem, 2.75rem); }
+}
+
+/* ---------- Scholarship recipients (resources) ---------- */
+.recipients { margin-top: clamp(32px, 5vw, 56px); }
+.recipient-list { display: flex; flex-wrap: wrap; gap: 24px; list-style: none; margin: 1rem 0 0; padding: 0; }
+.recipient-list li { width: min(100%, 280px); }
+.recipient-list figure { margin: 0; }
+.recipient-list .media { border-radius: var(--radius); }
+.recipient-list figcaption strong { display: block; font-size: 1.1rem; color: var(--plum-900); }
 .logo-wall .logo-placeholder { background: var(--plum-50); border: 1.5px dashed var(--plum-200); color: var(--ink-muted); font-size: .85rem; font-weight: 700; }
 
 /* ---------- Interest sign-up form (contact) ---------- */

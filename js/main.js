@@ -380,9 +380,14 @@
     });
   }
 
-  // Hero (home page): headline and quote slides, one round "next" button with a gold ring.
+  // Hero (home and donate pages): text slides, one round "next" button with a gold ring.
   var carousel = document.querySelector(".hero-carousel");
-  if (carousel) {
+  if (carousel && carousel.querySelectorAll(".hero-slide").length < 2) {
+    // Only one slide (the donate page without a donor thank-you): a plain banner, no button or timer.
+    [carousel, carousel.querySelector(".hero-slide")].forEach(function (el) {
+      if (el) ["role", "aria-roledescription", "aria-label"].forEach(function (a) { el.removeAttribute(a); });
+    });
+  } else if (carousel) {
     var heroRing = carousel.querySelector(".hero-ring-fill");
     var hero = rotator(carousel, {
       slides: Array.prototype.slice.call(carousel.querySelectorAll(".hero-slide")),

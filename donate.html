@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..700&family=Nunito+Sans:wght@400;600;700;800&display=swap">
 <link rel="stylesheet" href="css/styles.css">
 <script src="js/main.js" defer></script>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 <div class="preview-banner" role="note" style="background:#f3bf4f;color:#1f1029;font-family:'Nunito Sans',system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;font-size:.88rem;font-weight:600;line-height:1.4;text-align:center;padding:8px 16px;"><strong style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-right:.35em">Preview</strong> of the new Sisters Sharing With A Purpose website. This is not the live site, and forms don&rsquo;t send anything.</div>
@@ -48,12 +49,32 @@
     </nav>
   </div>
 </header>
-<section class="page-hero">
+<section class="page-hero hero-carousel" aria-roledescription="carousel" aria-label="Donate">
   <svg class="page-hero-art" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M31 30C27 18 17 9 9 11c-6 2-5 12 0 18 4 5 12 6 22 4z" fill="#e27833"/><path d="M33 30c4-12 14-21 22-19 6 2 5 12 0 18-4 5-12 6-22 4z" fill="#e27833"/><path d="M31 34c-9 0-16 3-17 10-1 6 5 9 10 6 4-3 6-9 7-16z" fill="#a07cc0"/><path d="M33 34c9 0 16 3 17 10 1 6-5 9-10 6-4-3-6-9-7-16z" fill="#a07cc0"/><rect x="30.5" y="23" width="3" height="25" rx="1.5" fill="#dccbea"/></svg>
   <div class="container">
     <ol class="crumbs"><li><a href="index.html">Home</a></li><li aria-current="page">Donate</li></ol>
-    <h1>Donate</h1>
-    <p>Support our 8th-year campaign on Givebutter, give through PayPal or Cash App, or send a gift by mail.</p>
+    <!-- Carousel, like the home page's (js/main.js, "Hero carousel"). Slide 2 is the donor thank-you
+         (content/supporters.json, "spotlight"). Without one, slide 1 stays put and the button is hidden. -->
+    <div class="hero-slides" aria-live="off">
+      <div class="hero-slide is-active" role="group" aria-roledescription="slide" aria-label="1 of 2">
+        <h1 class="rise" style="--i:0">Donate</h1>
+        <p class="rise" style="--i:1">Support our 8th-year campaign on Givebutter, give through PayPal or Cash App, or send a gift by mail.</p>
+      </div>
+      
+      <div class="hero-slide donor-thanks" role="group" aria-roledescription="slide" aria-label="2 of 2">
+        <div class="donor-thanks-head">
+          <span class="eyebrow rise" style="--i:0">Donor thank-you</span>
+          <h2 class="rise" style="--i:1">Thank you, Murfreesboro Breakfast Rotary Club</h2>
+          <p class="donor-thanks-caption rise" style="--i:2">Pictured: Lori Williams</p>
+        </div>
+        <div class="donor-thanks-photo rise" style="--i:1"><img src="images/supporters/breakfast-rotary-gift-2025.jpg" alt="Lori Williams holding a $500 ceremonial check from Murfreesboro Breakfast Rotary Club to Sisters Sharing With A Purpose" width="470" height="400" decoding="async"></div>
+        <p class="donor-thanks-text rise" style="--i:3">In August 2025, the club gave $500 to Sisters Sharing With A Purpose. Gifts like this help single moms in our community find support and one another.</p>
+      </div>
+      
+    </div>
+    <div class="hero-controls">
+      <button class="hero-arrow hero-next" type="button" aria-label="Next slide"><svg class="hero-ring" viewBox="0 0 52 52" aria-hidden="true"><circle class="hero-ring-track" cx="26" cy="26" r="24.5"/><circle class="hero-ring-fill" cx="26" cy="26" r="24.5" pathLength="100"/></svg><svg class="hero-arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9.5 6 6 6-6 6"/></svg></button>
+    </div>
   </div>
 </section>
 <main id="main">
@@ -162,13 +183,14 @@
       <h2 id="supporters-title">Our generous supporters</h2>
       <p class="muted">These donors and partners make our gatherings, scholarships, and outreach possible.</p>
     </div>
-    <ul class="logo-wall" aria-label="Supporter logos">
-      <li class="logo-placeholder">Supporter logo</li>
-      <li class="logo-placeholder">Supporter logo</li>
-      <li class="logo-placeholder">Supporter logo</li>
-      <li class="logo-placeholder">Supporter logo</li>
-      <li class="logo-placeholder">Supporter logo</li>
-      <li class="logo-placeholder">Supporter logo</li>
+    <ul class="logo-wall" aria-label="Our supporters">
+      <li><a href="http://chickenshackex.weebly.com/" target="_blank" rel="noopener"><img src="images/supporters/chicken-shack-express.png" alt="Chicken Shack Express" width="400" height="400" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://leilaelectric.com" target="_blank" rel="noopener"><img src="images/supporters/leila-electric.jpg" alt="Leila Electric" width="469" height="400" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.murfreesborotn.gov/424/City-Council" target="_blank" rel="noopener"><span class="logo-name">Councilman T. Kirt Wade</span></a></li>
+      <li><a href="https://www.murfreesbororotary.org/home" target="_blank" rel="noopener"><img src="images/supporters/murfreesboro-noon-rotary.png" alt="Murfreesboro Noon Rotary Club" width="930" height="250" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.statefarm.com/" target="_blank" rel="noopener"><img src="images/supporters/state-farm.png" alt="State Farm" width="148" height="91" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.insperity.com/" target="_blank" rel="noopener"><img src="images/supporters/insperity.png" alt="Insperity" width="540" height="152" loading="lazy" decoding="async"></a></li>
+      <li><a href="https://www.vanderbilthealth.com/" target="_blank" rel="noopener"><img src="images/supporters/vanderbilt-health.png" alt="Vanderbilt Community Health" width="1183" height="126" loading="lazy" decoding="async"></a></li>
     </ul>
   </div>
 </section>

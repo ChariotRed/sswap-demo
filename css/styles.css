@@ -431,6 +431,13 @@ figcaption { font-size: .9rem; color: var(--ink-muted); margin-top: .6rem; }
 .feature-band .hero-butterfly { opacity: .14; right: -60px; bottom: -60px; }
 .feature-band .container { position: relative; }
 
+/* ---------- Welcome note (home, under the meeting details) ---------- */
+.welcome-note { max-width: 40rem; margin: clamp(32px, 5vw, 48px) auto 0; padding-top: clamp(24px, 4vw, 36px); border-top: 1px solid var(--plum-200); }
+.welcome-note blockquote { margin: 0 0 1rem; }
+.welcome-note blockquote p { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: clamp(1.15rem, .8vw + .9rem, 1.45rem); line-height: 1.45; color: var(--plum-900); }
+.welcome-note figcaption { display: grid; gap: 2px; color: var(--ink-muted); font-size: .95rem; }
+.welcome-note figcaption strong { color: var(--plum-900); font-size: 1.05rem; }
+
 /* ---------- Details list ---------- */
 .details { display: grid; gap: 12px; list-style: none; padding: 0; margin: 1.5rem 0; }
 @media (min-width: 560px) { .details.two { grid-template-columns: 1fr 1fr; } }
@@ -895,6 +902,8 @@ body.nav-open .announce { display: none; } /* lets the mobile menu panel fill th
   .partners > summary h3 { margin-bottom: .2rem; }
 }
 .event-note { margin: -.5rem 0 1.75rem; font-size: .95rem; color: #d9cbe6; }
+.btn-row + .event-note { margin: 1.25rem 0 0; }
+.event-note a { color: var(--gold-400); overflow-wrap: anywhere; }
 .album .m-collapse > summary.album-head .album-date { margin-bottom: 8px; }
 
 /* Resources: phone-only section headings (the split layouts keep their own heading on wider screens). */
@@ -922,6 +931,7 @@ body.nav-open .announce { display: none; } /* lets the mobile menu panel fill th
   background: linear-gradient(180deg, var(--photo-fade, var(--bg-soft)) 0%, transparent 22%, transparent 78%, var(--photo-fade, var(--bg-soft)) 100%);
 }
 .section-lavender.section-photo-bg { --photo-fade: var(--plum-50); }
+.section-photo-bg .eyebrow { color: #8f3c14; } /* darker orange: stays readable (4.7:1) over the darkest parts of a photo */
 .stat-num small { font-size: .45em; font-weight: 650; letter-spacing: 0; }
 
 /* ---------- Buttons beside a text link ---------- */
@@ -958,16 +968,17 @@ body.nav-open .announce { display: none; } /* lets the mobile menu panel fill th
 .rotator-dot[aria-current="true"] .rotator-dot-fill { display: block; }
 .rotator.is-stopped .rotator-dot[aria-current="true"]::before { background: var(--plum-700); }
 
-/* Slide 3: photo collage */
+/* Community stories: photo collage */
 .moments { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 3fr 2fr; gap: 12px; aspect-ratio: 4 / 5; }
 .moments .media { aspect-ratio: auto; height: 100%; border-radius: var(--radius); }
 .moments .media:first-child { grid-column: 1 / -1; }
 .moments img { transition: transform .4s ease; }
 .moments:hover img { transform: scale(1.03); }
 
-/* Slide 4: participant / partner highlight */
+/* Participant / partner highlight */
 .highlight-photo { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: var(--radius-lg); }
 .highlight-photo .media { height: 100%; aspect-ratio: auto; }
+.highlight-photo.is-standin img { object-position: 65% 50%; } /* keeps both faces in the portrait crop */
 .highlight-photo.is-placeholder {
   display: grid; place-content: center; justify-items: center; gap: 12px;
   background: linear-gradient(135deg, var(--plum-100), var(--gold-100)); border: 2px dashed var(--plum-200);
@@ -991,6 +1002,8 @@ body.nav-open .announce { display: none; } /* lets the mobile menu panel fill th
   background: rgba(243, 191, 79, .12); border: 1px solid rgba(243, 191, 79, .45); color: var(--gold-400); font-weight: 800;
 }
 .next-meeting svg { width: 18px; height: 18px; flex: none; }
+.section-lavender .next-meeting { background: #fff; border-color: var(--plum-200); color: var(--plum-700); }
+.feature-band :is(h2, .lead) { text-wrap: balance; }
 
 /* ---------- Supporter logos (home and donate) ---------- */
 /* Centered rows, so one or two logos look as deliberate as a full row. */
@@ -1000,6 +1013,8 @@ body.nav-open .announce { display: none; } /* lets the mobile menu panel fill th
 @media (min-width: 1080px) { .logo-wall li { flex-basis: calc((100% - 48px) / 4); } }
 .logo-wall li { display: grid; place-items: center; min-height: 112px; padding: 18px; border-radius: var(--radius); background: #fff; border: 1px solid var(--plum-100); text-align: center; }
 .logo-wall a { display: grid; place-items: center; width: 100%; height: 100%; }
+/* For logos with white lettering, which would disappear on a white tile. */
+.logo-wall .logo-dark { background: var(--plum-900); border-color: var(--plum-900); }
 /* Logos keep their own colors: most brands don't allow recolored versions. */
 .logo-wall img { max-width: 100%; max-height: 92px; width: auto; height: auto; object-fit: contain; }
 .logo-wall a { text-decoration: none; }
@@ -1030,8 +1045,11 @@ html:not(.js) .donor-thanks { margin-top: 2.5rem; } /* no JavaScript: the slides
 
 /* ---------- Scholarship recipients (resources) ---------- */
 .recipients { margin-top: clamp(32px, 5vw, 56px); }
+@media (min-width: 960px) { .recipients { margin-top: 88px; } } /* clears the flyer's frame, which drifts down on scroll (Parallax) */
 .recipient-list { display: flex; flex-wrap: wrap; gap: 24px; list-style: none; margin: 1rem 0 0; padding: 0; }
 .recipient-list li { width: min(100%, 280px); }
+.recipient-list .is-wide { width: 100%; } /* group photos: full width on phones, two to a row on larger screens */
+@media (min-width: 720px) { .recipient-list .is-wide { width: calc((100% - 24px) / 2); } }
 .recipient-list figure { margin: 0; }
 .recipient-list .media { border-radius: var(--radius); }
 .recipient-list figcaption strong { display: block; font-size: 1.1rem; color: var(--plum-900); }
@@ -1104,7 +1122,7 @@ html:not(.js) .donor-thanks { margin-top: 2.5rem; } /* no JavaScript: the slides
 /* ---------- Volunteer areas: intro on the left (sticky on desktop), roles as a light two-column list ---------- */
 .areas-layout { display: grid; gap: clamp(28px, 4vw, 56px); }
 .areas-intro h2 { margin-bottom: .4em; }
-.areas-intro .lead { margin-bottom: 1.5rem; }
+.areas-intro .lead { margin-bottom: 0; }
 .areas-more { display: flex; gap: 12px; align-items: flex-start; margin-top: 1.5rem; color: var(--ink-muted); font-size: .98rem; }
 .areas-more strong { display: block; color: var(--plum-900); }
 .area-icon { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: 12px; background: var(--plum-100); color: var(--plum-700); }
@@ -1115,7 +1133,6 @@ html:not(.js) .donor-thanks { margin-top: 2.5rem; } /* no JavaScript: the slides
 .area-topics li { padding: 3px 10px; border-radius: 999px; background: #fff; border: 1px solid var(--plum-200); font-size: .82rem; font-weight: 700; color: var(--plum-700); }
 @media (max-width: 719.98px) {
   .area-list { display: grid; gap: 10px; }
-  .areas-intro .btn { width: 100%; }
 }
 @media (min-width: 720px) {
   .area-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(24px, 3vw, 40px); border-bottom: 1px solid var(--plum-200); }
